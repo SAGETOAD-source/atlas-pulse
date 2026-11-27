@@ -1,0 +1,16 @@
+# Never upload backend, secrets, test suites, or local Python files to Vercel
+backend/
+tests/
+docs/
+__pycache__/
+.pytest_cache/
+*.py
+*.pyc
+requirements.txt
+REQUIREMENTS.md
+README.md
+.env
+.env.*
+*.pem
+*.key
+node_modules/

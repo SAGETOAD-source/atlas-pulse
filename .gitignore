@@ -1,0 +1,26 @@
+# Secrets and environment
+config.py
+.env
+.env.*
+*.pem
+*.key
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Playwright artifacts
+node_modules/
+test-results/
+playwright-report/
+.playwright/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

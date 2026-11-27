@@ -1,0 +1,1037 @@
+/* ==========================================================================
+   Atlas Pulse — Chapter Specific Styling (Chapters 0-6, Envelope, Cards, Control Room)
+   All color values come strictly from tokens.css.
+   ========================================================================== */
+
+/* --- Chapter 0: Dark Hero --- */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(84px, 10vh, 108px);
+  padding-bottom: clamp(28px, 5vh, 64px);
+}
+
+.hero-frame {
+  padding: clamp(20px, 3.2vw, 48px);
+  min-height: calc(100svh - 136px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(20px, 3vh, 44px);
+}
+
+.reveal-hint-touch {
+  display: none;
+}
+
+@media (hover: none),
+(pointer: coarse) {
+  .reveal-hint-desktop {
+    display: none;
+  }
+
+  .reveal-hint-touch {
+    display: inline;
+  }
+}
+
+.hero-top-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+  color: var(--text-light-muted);
+}
+
+.hero-copy {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--text-light-body);
+  max-width: 56ch;
+  background: var(--raw-dark-scrim-soft);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200);
+}
+
+.hero-bottom-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-200);
+  padding: var(--space-200);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-dark);
+  background: var(--raw-dark-scrim-mid);
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-50);
+}
+
+.hud-stat-label {
+  color: var(--text-light-muted);
+}
+
+.hud-stat-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+.reveal-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-75);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-dark);
+  background: var(--raw-dark-overlay);
+  color: var(--text-light);
+}
+
+.reveal-hint-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-bright);
+}
+
+/* --- Unified Pinned Story Theater (Chapters 1 -> 2 -> 3) --- */
+.story-theater {
+  position: relative;
+  background-color: var(--bg-dark);
+}
+
+.story-pin-viewport {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 10vh, 112px);
+}
+
+.story-bg-dark,
+.story-bg-coral {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.story-bg-dark {
+  z-index: 0;
+  background-color: var(--bg-dark);
+}
+
+.story-bg-coral {
+  z-index: 1;
+  opacity: 0;
+  background-color: var(--bg-coral);
+}
+
+/* On mobile & reduced-motion, keep Ch 2 & Ch 3 legible when not pinned */
+html:not(.has-pinned-story) .story-bg-coral {
+  display: none;
+}
+
+html:not(.has-pinned-story) .story-beat--2,
+html:not(.has-pinned-story) .theater-cards-actor,
+html:not(.has-pinned-story) .story-beat--3,
+html:not(.has-pinned-story) .theater-spike-actor {
+  position: relative;
+}
+
+.story-theater-frame {
+  position: relative;
+  z-index: 2;
+  padding: clamp(20px, 3.2vw, 44px);
+  background: var(--raw-dark-overlay);
+}
+
+html.has-pinned-story .story-theater-frame {
+  background: transparent;
+}
+
+.story-hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100);
+  padding-bottom: var(--space-200);
+  margin-bottom: var(--space-300);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+#story-beat-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  background: var(--raw-dark-scrim-mid);
+  color: var(--accent-bright);
+}
+
+.skip-controls-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark-strong);
+  background: var(--raw-dark-scrim-mid);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--dur-hover) var(--ease-weighted),
+    background-color var(--dur-hover) var(--ease-weighted);
+}
+
+.skip-controls-btn:hover,
+.skip-controls-btn:focus-visible {
+  border-color: var(--btn-black-border-hover);
+  background: var(--btn-black-bg);
+}
+
+/* Mobile/Default Flow: vertical readable sequence */
+.story-theater-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-500);
+  align-items: center;
+}
+
+/* Coral section tint on mobile/unpinned cards & beat 2/3 */
+html:not(.has-pinned-story) .story-beat--2,
+html:not(.has-pinned-story) .story-beat--3,
+html:not(.has-pinned-story) .theater-cards-actor,
+html:not(.has-pinned-story) .theater-spike-actor {
+  padding: var(--space-300);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-coral);
+  background-image: var(--bg-coral-gradient);
+}
+
+html:not(.has-pinned-story) .story-beat--2 .story-line,
+html:not(.has-pinned-story) .story-beat--3 .story-line {
+  color: var(--text-on-coral-body);
+  font-weight: 500;
+}
+
+/* Desktop Pinned Theater: 2 columns, overlapping Beat stack & Morph Stage */
+html.has-pinned-story .story-pin-viewport {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(80px, 10vh, 104px) var(--space-300);
+}
+
+html.has-pinned-story .story-theater-grid {
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: var(--space-600);
+  min-height: 460px;
+}
+
+html.has-pinned-story .story-beat {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+
+html.has-pinned-story .theater-envelope-actor,
+html.has-pinned-story .theater-cards-actor,
+html.has-pinned-story .theater-spike-actor {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+}
+
+html.has-pinned-story .story-beat--2,
+html.has-pinned-story .story-beat--3,
+html.has-pinned-story .theater-cards-actor,
+html.has-pinned-story .theater-spike-actor {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* In pinned coral phase, Beat 2 & 3 copy stays legible white on coral */
+html.has-pinned-story .story-beat--2 .story-line,
+html.has-pinned-story .story-beat--3 .story-line {
+  color: var(--text-on-coral-body);
+  font-weight: 500;
+}
+
+.story-theater-grid>* {
+  min-width: 0;
+}
+
+.story-beat {
+  scroll-margin-top: 96px;
+}
+
+/* Pinned Envelope, Cards & Spike Morph Layers */
+.theater-envelope-actor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-block: var(--space-300);
+}
+
+.theater-cards-actor {
+  z-index: 6;
+}
+
+.theater-spike-actor {
+  z-index: 7;
+}
+
+.story-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+}
+
+.story-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.story-line {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--text-light-body);
+}
+
+.theme-coral .story-line {
+  color: var(--text-on-coral-body);
+  font-weight: 500;
+}
+
+.spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+.spec-chip {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark);
+  background: var(--bg-dark-elevated);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.theme-coral .spec-chip {
+  border-color: var(--raw-cream-45);
+  background: var(--raw-ink-18);
+  color: var(--text-on-coral-body);
+}
+
+/* Envelope Capsule Visual */
+.envelope-stage {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-300);
+}
+
+.envelope-stage--open {
+  flex-direction: column;
+  gap: 16px;
+}
+
+.envelope-capsule {
+  position: relative;
+  width: min(380px, 100%);
+  height: 244px;
+  perspective: 1200px;
+  filter: var(--shadow-envelope-drop);
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-xl);
+  background: var(--env-back-bg);
+  border: 1px solid var(--border-dark-strong);
+  box-shadow: var(--shadow-envelope-inset);
+}
+
+.envelope-liner {
+  position: absolute;
+  inset: 8px 10px 26px 10px;
+  z-index: 2;
+  border-radius: var(--radius-lg) var(--radius-lg) 4px 4px;
+  background-color: var(--env-liner-bg);
+  border: 1px solid var(--env-liner-border);
+}
+
+.envelope-open .envelope-liner {
+  background-color: var(--env-liner-open-bg);
+  border-color: var(--env-liner-open-border);
+}
+
+.envelope-tuck-cards {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 42px;
+  height: 112px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.envelope-tuck-slice {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: var(--env-tuck-front-bg);
+  border: 1px solid var(--border-dark);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  box-shadow: var(--shadow-tuck);
+}
+
+.envelope-tuck-slice--back {
+  transform: translateY(0) scale(0.95);
+  background: var(--env-tuck-back-bg);
+}
+
+.envelope-tuck-slice--front {
+  transform: translateY(8px);
+}
+
+.envelope-open .envelope-tuck-cards {
+  top: 22px;
+}
+
+.envelope-open .envelope-tuck-slice--back {
+  transform: translateY(-48px) translateX(-14px) rotate(-5.5deg);
+}
+
+.envelope-open .envelope-tuck-slice--front {
+  transform: translateY(-28px) translateX(12px) rotate(4deg);
+  border-color: var(--raw-accent-55);
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: var(--radius-xl);
+  background: var(--env-pocket-bg);
+  border: 1px solid var(--border-dark-strong);
+  clip-path: polygon(0 28%, 50% 58%, 100% 28%, 100% 100%, 0 100%);
+  box-shadow: var(--shadow-pocket-inset);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: var(--space-200);
+}
+
+.envelope-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--raw-white-04);
+  clip-path: polygon(0 28%, 50% 58%, 100% 28%, 100% 31%, 50% 61%, 0 31%);
+  pointer-events: none;
+}
+
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 6;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  background: var(--env-flap-bg);
+  border-top: 1px solid var(--border-dark-strong);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  box-shadow: var(--shadow-flap);
+}
+
+.envelope-seal {
+  position: absolute;
+  top: 122px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 7;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-bright);
+  color: var(--text-dark);
+  border: 1px solid var(--text-dark);
+  box-shadow: var(--shadow-seal);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Ch 2 Open Envelope + Layered Tilted Illustrative Cards */
+.envelope-open {
+  height: 175px;
+  margin-top: 128px;
+}
+
+@media (min-width: 960px) {
+  .envelope-open {
+    margin-top: 108px;
+  }
+}
+
+.envelope-open .envelope-back {
+  background: var(--btn-black-bg);
+  border-color: var(--raw-cream-30);
+}
+
+.envelope-open .envelope-pocket {
+  background: var(--env-pocket-bg);
+  border-color: var(--raw-cream-30);
+}
+
+.envelope-open .envelope-flap {
+  z-index: 1;
+  background: var(--env-flap-open-bg);
+  transform: rotateX(166deg);
+}
+
+.envelope-cards-stack {
+  position: relative;
+  z-index: 8;
+  margin-top: -18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-200);
+  width: 100%;
+}
+
+.fly-card {
+  background: var(--card-dark-bg);
+  color: var(--text-light);
+  border: 1px solid var(--card-dark-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-200);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  box-shadow: var(--shadow-card-deep);
+}
+
+.fly-card[data-tilt="-2.5"] {
+  transform: rotate(-2.5deg);
+}
+
+.fly-card[data-tilt="1.8"] {
+  transform: rotate(1.8deg) translateY(-8px);
+}
+
+.fly-card[data-tilt="-1.4"] {
+  transform: rotate(-1.4deg);
+}
+
+.fly-card[data-tilt="2.6"] {
+  transform: rotate(2.6deg) translateY(-4px);
+}
+
+@media (max-width: 640px) {
+  .fly-card:nth-child(n) {
+    transform: none;
+  }
+}
+
+.fly-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-75);
+}
+
+.fly-card-head--wrap {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fly-card-head--inset-btn {
+  padding-right: 68px;
+}
+
+.fly-card-kv {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-75);
+  padding-top: var(--space-75);
+  border-top: 1px solid var(--border-dark);
+  font-size: 0.875rem;
+}
+
+.fly-card-kv span {
+  display: block;
+  white-space: nowrap;
+}
+
+.metrics-bento>*,
+.stream-cards-grid>*,
+.control-grid>* {
+  min-width: 0;
+}
+
+.chart-stage-card {
+  background: var(--card-dark-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border-coral);
+  border-radius: var(--radius-2xl);
+  padding: clamp(16px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.chart-canvas-box {
+  position: relative;
+  width: 100%;
+  height: 250px;
+}
+
+.chart-illustrative-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100);
+  padding-top: var(--space-100);
+  border-top: 1px solid var(--border-dark);
+}
+
+.chart-illustrative-bar[hidden] {
+  display: none;
+}
+
+.chart-empty-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-75);
+  text-align: center;
+  padding: var(--space-200);
+  background: var(--raw-dark-overlay);
+  border-radius: var(--radius-lg);
+  pointer-events: none;
+}
+
+/* --- Chapter 4: Every MB Counts (Coral Background + Dark Cards) --- */
+.metrics-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-200);
+}
+
+@media (min-width: 768px) {
+  .metrics-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.dark-metric-card {
+  background: var(--card-dark-bg);
+  color: var(--text-light);
+  border: 1px solid var(--border-coral);
+  border-radius: var(--radius-xl);
+  padding: var(--space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.metric-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-100);
+}
+
+.metric-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mini-chart-box {
+  position: relative;
+  width: 100%;
+  height: 130px;
+}
+
+.gauge-layout {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: var(--space-200);
+  align-items: center;
+}
+
+@media (max-width: 480px) {
+  .gauge-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gauge-canvas-box {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin-inline: auto;
+}
+
+.gauge-center-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.gauge-pct {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.cutoff-meter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-75);
+}
+
+.cutoff-track {
+  position: relative;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--raw-obsidian-800);
+  border: 1px solid var(--border-dark);
+  overflow: hidden;
+}
+
+.cutoff-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent-bright);
+}
+
+.cutoff-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 90%;
+  width: 2px;
+  background: var(--accent-bright);
+}
+
+/* --- Chapter 5: Pull It Back (Stream Cards with Mouse Reveal + Live Feed) --- */
+.stream-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-200);
+}
+
+@media (min-width: 720px) {
+  .stream-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .stream-cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stream-card-desc {
+  font-size: 0.875rem;
+  color: var(--text-light-muted);
+}
+
+.stream-field-label {
+  color: var(--text-light-muted);
+  font-size: 0.6875rem;
+}
+
+.feed-panel {
+  margin-top: var(--space-500);
+  background: var(--card-dark-bg);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-xl);
+  padding: var(--space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.feed-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.feed-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pid-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.select-control {
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark-strong);
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-dark);
+  white-space: nowrap;
+}
+
+.data-table th {
+  color: var(--text-light-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.empty-row-box {
+  padding: var(--space-400) var(--space-200);
+  text-align: center;
+  color: var(--text-light-muted);
+  white-space: normal;
+}
+
+/* --- Chapter 6: Control Room --- */
+.control-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-300);
+}
+
+@media (min-width: 960px) {
+  .control-grid {
+    grid-template-columns: 1fr 1.35fr;
+    align-items: start;
+  }
+}
+
+.control-panel {
+  background: var(--card-dark-bg);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-xl);
+  padding: var(--space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-300);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.alert-banner {
+  padding: var(--space-200);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--accent-bright);
+  background: var(--raw-accent-14);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-50);
+}
+
+.alert-banner[data-tone="warning"] {
+  border-color: var(--accent-amber);
+  background: var(--raw-amber-14);
+}
+
+.alert-banner[data-tone="demo"] {
+  border-color: var(--border-dark-strong);
+  background: var(--raw-white-04);
+}
+
+.alert-banner[hidden] {
+  display: none;
+}
+
+.instance-picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+}
+
+.instance-picker-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+}
+
+.instance-slider {
+  flex: 1;
+  accent-color: var(--accent-bright);
+  min-height: 36px;
+}
+
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+}
+
+/* Modal Dialog (Typed DELETE Reset Gate) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: var(--raw-backdrop-modal);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-200);
+  overscroll-behavior: contain;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(460px, 100%);
+  background: var(--card-dark-bg);
+  border: 1px solid var(--accent-bright);
+  border-radius: var(--radius-xl);
+  padding: var(--space-300);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  overscroll-behavior: contain;
+}
+
+.modal-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-dark-strong);
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-100);
+  margin-bottom: var(--space-400);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-dark);
+  padding-block: var(--space-400);
+  color: var(--text-light-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-200);
+}
+
+.micro-caption {
+  font-size: 0.6875rem;
+}
+
+.tiny-caption {
+  font-size: 0.625rem;
+}

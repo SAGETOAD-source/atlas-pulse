@@ -1,0 +1,203 @@
+/* ==========================================================================
+   Atlas Pulse — Signature Mouse Reveal Layers (CSS Mask + rAF)
+   All colors resolve strictly from tokens.css.
+   ========================================================================== */
+
+.reveal-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.reveal-under {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-color: var(--bg-coral);
+  background-image: var(--bg-coral-gradient);
+  pointer-events: none;
+}
+
+.reveal-under-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.reveal-top {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg-dark);
+
+  --mx: 50%;
+  --my: 48%;
+  --ox1: 26px;
+  --oy1: -18px;
+  --ox2: -24px;
+  --oy2: 20px;
+  --r1: 0px;
+  --r2: 0px;
+  --r3: 0px;
+  --cut-mid: 46%;
+  --cut-soft: 74%;
+
+  mask-image:
+    radial-gradient(
+      ellipse var(--r1) var(--r2) at var(--mx) var(--my),
+      transparent 0%,
+      transparent var(--cut-mid),
+      var(--mask-feather-1) var(--cut-soft),
+      var(--mask-solid) 100%
+    ),
+    radial-gradient(
+      ellipse var(--r2) var(--r3) at calc(var(--mx) + var(--ox1)) calc(var(--my) + var(--oy1)),
+      transparent 0%,
+      transparent calc(var(--cut-mid) - 4%),
+      var(--mask-feather-2) var(--cut-soft),
+      var(--mask-solid) 100%
+    ),
+    radial-gradient(
+      ellipse var(--r3) var(--r1) at calc(var(--mx) + var(--ox2)) calc(var(--my) + var(--oy2)),
+      transparent 0%,
+      transparent calc(var(--cut-mid) - 6%),
+      var(--mask-feather-3) calc(var(--cut-soft) + 4%),
+      var(--mask-solid) 100%
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.hero-reveal .reveal-top {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.hero-foreground {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-foreground a,
+.hero-foreground button,
+.hero-foreground .reveal-hint {
+  pointer-events: auto;
+}
+
+/* Stream Cards: dark card layer reveals softened coral Chart.js canvas underneath */
+.stream-card {
+  position: relative;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--card-dark-border);
+  overflow: hidden;
+  min-height: 248px;
+  background-color: var(--bg-coral);
+}
+
+.stream-card-under {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: var(--space-300);
+  padding-top: 52px;
+  background-color: var(--bg-coral);
+  background-image: var(--bg-coral-gradient);
+  color: var(--text-on-coral-body);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.stream-card-chart-wrap {
+  position: relative;
+  width: 100%;
+  height: 112px;
+}
+
+.stream-card-top {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  min-height: 248px;
+  padding: var(--space-300);
+  background-color: var(--card-dark-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-200);
+
+  --mx: 50%;
+  --my: 50%;
+  --ox1: 18px;
+  --oy1: -12px;
+  --ox2: -16px;
+  --oy2: 14px;
+  --r1: 0px;
+  --r2: 0px;
+  --r3: 0px;
+  --cut-mid: 48%;
+  --cut-soft: 78%;
+
+  mask-image:
+    radial-gradient(
+      ellipse var(--r1) var(--r2) at var(--mx) var(--my),
+      transparent 0%,
+      transparent var(--cut-mid),
+      var(--mask-feather-1) var(--cut-soft),
+      var(--mask-solid) 100%
+    ),
+    radial-gradient(
+      ellipse var(--r2) var(--r3) at calc(var(--mx) + var(--ox1)) calc(var(--my) + var(--oy1)),
+      transparent 0%,
+      transparent calc(var(--cut-mid) - 4%),
+      var(--mask-feather-2) var(--cut-soft),
+      var(--mask-solid) 100%
+    ),
+    radial-gradient(
+      ellipse var(--r3) var(--r1) at calc(var(--mx) + var(--ox2)) calc(var(--my) + var(--oy2)),
+      transparent 0%,
+      transparent calc(var(--cut-mid) - 6%),
+      var(--mask-feather-3) calc(var(--cut-soft) + 4%),
+      var(--mask-solid) 100%
+    );
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.stream-card-inspect {
+  position: absolute;
+  top: var(--space-200);
+  right: var(--space-200);
+  z-index: 4;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-dark-strong);
+  background: var(--raw-dark-scrim-mid);
+  color: var(--text-light);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dur-hover) var(--ease-weighted);
+}
+
+.stream-card-inspect:hover {
+  background: var(--btn-black-bg);
+}
+
+.stream-card.is-pinned-reveal .stream-card-top {
+  opacity: 0.08;
+  transition: opacity var(--dur-hover) var(--ease-weighted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-top,
+  .stream-card-top {
+    mask-image: none;
+    -webkit-mask-image: none;
+    transition: opacity var(--dur-hover) var(--ease-weighted);
+  }
+}

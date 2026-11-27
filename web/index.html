@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0E0E11" />
+  <meta name="description" content="Atlas Pulse — real-time load telemetry, 512 MB Atlas storage gauge, and worker process control room." />
+  <title>Atlas Pulse — MongoDB Atlas Load Telemetry</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/reveal.css" />
+  <link rel="stylesheet" href="./css/chapters.css" />
+  <script defer src="./vendor/gsap/gsap.min.js"></script>
+  <script defer src="./vendor/gsap/ScrollTrigger.min.js"></script>
+  <script defer src="./vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script defer src="./vendor/chartjs/chart.umd.min.js"></script>
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true">
+    <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
+  </div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link skip-link--second" href="#chapter-6">Skip to controls</a>
+
+  <header class="site-nav" aria-label="Primary navigation">
+    <a class="brand-link" href="#chapter-0">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>ATLAS PULSE</span>
+    </a>
+
+    <nav aria-label="Chapters">
+      <ul class="nav-links" data-pill-group="nav">
+        <li><a class="is-active" aria-current="true" href="#chapter-1">01 Script</a></li>
+        <li><a href="#chapter-2">02 Twenty</a></li>
+        <li><a href="#chapter-3">03 Spike</a></li>
+        <li><a href="#chapter-4">04 Storage</a></li>
+        <li><a href="#chapter-5">05 Stream</a></li>
+        <li><a href="#chapter-6">06 Control</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <span id="mode-badge" class="mode-badge" data-mode="static">
+        <span aria-hidden="true">●</span>
+        <span>STATIC PREVIEW</span>
+      </span>
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" hidden aria-label="Mobile navigation">
+    <a href="#chapter-0">00 // Hero</a>
+    <a href="#chapter-1">01 // One script</a>
+    <a href="#chapter-2">02 // Now twenty</a>
+    <a href="#chapter-3">03 // Feel the spike</a>
+    <a href="#chapter-4">04 // Every MB counts</a>
+    <a href="#chapter-5">05 // Pull it back</a>
+    <a href="#chapter-6">06 // Control room</a>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <!-- CHAPTER 0: DARK HERO WITH SIGNATURE MOUSE REVEAL -->
+    <section
+      id="chapter-0"
+      class="chapter theme-dark hero reveal-stage hero-reveal"
+      data-reveal-stage="hero"
+      aria-labelledby="hero-heading"
+    >
+      <div class="reveal-under" aria-hidden="true">
+        <canvas id="hero-coral-canvas" class="reveal-under-canvas"></canvas>
+      </div>
+
+      <div class="reveal-top arch-grid" data-reveal-top aria-hidden="true"></div>
+
+      <div class="container hero-foreground">
+        <div class="frame-box hero-frame">
+          <span class="corner-mark tl" aria-hidden="true"></span>
+          <span class="corner-mark tr" aria-hidden="true"></span>
+          <span class="corner-mark bl" aria-hidden="true"></span>
+          <span class="corner-mark br" aria-hidden="true"></span>
+
+          <div class="hero-top-meta">
+            <span class="mono-label">SYS // UDB_ASSIGNMENT.READINGS</span>
+            <span class="reveal-hint mono-label">
+              <span class="reveal-hint-dot" aria-hidden="true"></span>
+              <span class="reveal-hint-desktop">Move cursor to reveal telemetry core</span>
+              <span class="reveal-hint-touch">Scroll to reveal telemetry core</span>
+            </span>
+          </div>
+
+          <div class="hero-copy">
+            <span class="mono-label eyebrow-accent">CH.00 — ATLAS TELEMETRY PIPELINE</span>
+            <h1 id="hero-heading" class="heading-hero">Watch your data take off.</h1>
+            <p class="body-copy hero-sub">
+              Live MongoDB Atlas ingestion, 20-worker process orchestration, network throughput, and 512 MB free-tier storage protection in one instrument deck.
+            </p>
+            <div id="hero-actions" class="hero-actions" data-pill-group="cta">
+              <a class="btn btn-black" href="#chapter-6" data-btn-primary data-magnetic data-arrow-dir="right">
+                <span>Open Control Room</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <a class="btn btn-outline-dark" href="#chapter-1" data-btn-primary data-magnetic data-arrow-dir="down">
+                <span>Start Story</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-bottom-hud">
+            <div class="hud-stat">
+              <span class="mono-label hud-stat-label">Active Generators</span>
+              <span id="hud-generators" class="hud-stat-value">— / 20</span>
+            </div>
+            <div class="hud-stat">
+              <span class="mono-label hud-stat-label">Insert Velocity</span>
+              <span id="hud-rate" class="hud-stat-value">— docs/s</span>
+            </div>
+            <div class="hud-stat">
+              <span class="mono-label hud-stat-label">Atlas Free Tier</span>
+              <span id="hud-storage" class="hud-stat-value">— / 512 MB</span>
+            </div>
+            <div class="hud-stat">
+              <span class="mono-label hud-stat-label">Safety Cutoff</span>
+              <span class="hud-stat-value">90% (460.8 MB)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTERS 1-3: CONTINUOUS PINNED SCROLL STORY THEATER -->
+    <section id="story-theater" class="story-theater" aria-label="Scroll story chapters 1 through 3">
+      <div class="story-pin-viewport">
+        <div class="story-bg-dark arch-grid" aria-hidden="true"></div>
+        <div class="story-bg-coral theme-coral arch-grid" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="frame-box story-theater-frame">
+            <span class="corner-mark tl" aria-hidden="true"></span>
+            <span class="corner-mark tr" aria-hidden="true"></span>
+            <span class="corner-mark bl" aria-hidden="true"></span>
+            <span class="corner-mark br" aria-hidden="true"></span>
+
+            <div class="story-hud-bar">
+              <span id="story-beat-label" class="mono-label eyebrow-accent">STORY // CH.01–03</span>
+              <a class="skip-controls-btn" href="#chapter-6" data-scroll-target="#chapter-6">
+                <span>Skip to controls</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="story-theater-grid">
+              <!-- BEAT 1: ONE SCRIPT -->
+              <article id="chapter-1" class="story-beat story-beat--1 story-copy" aria-labelledby="ch1-heading">
+                <span class="mono-label eyebrow-accent">CH.01 — SINGLE WORKER</span>
+                <h2 id="ch1-heading" class="heading-chapter">One script.</h2>
+                <div class="story-lines">
+                  <p class="body-copy story-line" data-reveal-line>
+                    Every batch begins inside <code>generator.py</code>: one Python process opening a TLS client to <code>udb_assignment.readings</code>.
+                  </p>
+                  <p class="body-copy story-line" data-reveal-line>
+                    Each cycle seals 25 to 55 sensor documents carrying a 500-byte payload, PID stamp, and UTC timestamp before sleeping 0.25 to 1.5 seconds.
+                  </p>
+                  <p class="body-copy story-line" data-reveal-line>
+                    Every tenth batch checks cluster storage across non-system databases, halting automatically past 90% of the 512 MB ceiling.
+                  </p>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-chip">BATCH: 25–55 DOCS</span>
+                  <span class="spec-chip">PAYLOAD: 500 B</span>
+                  <span class="spec-chip">GUARD: 90% CAP</span>
+                </div>
+              </article>
+
+              <!-- ENVELOPE CAPSULE ACTOR (Closed in Beat 1 -> Flap Lifts in Beat 2 -> Exits in Beat 3) -->
+              <div class="theater-envelope-actor" id="theater-envelope-actor">
+                <div class="envelope-capsule" id="story-envelope" aria-label="Data capsule envelope">
+                  <div class="envelope-back"></div>
+                  <div class="envelope-liner"></div>
+                  <div class="envelope-tuck-cards" aria-hidden="true">
+                    <div class="envelope-tuck-slice envelope-tuck-slice--back"></div>
+                    <div class="envelope-tuck-slice envelope-tuck-slice--front"></div>
+                  </div>
+                  <div class="envelope-pocket">
+                    <span class="mono-label copy-muted" id="envelope-pocket-left">PID // SINGLETON</span>
+                    <span class="mono-label eyebrow-accent" id="envelope-pocket-right">SEALED</span>
+                  </div>
+                  <div class="envelope-flap" id="story-envelope-flap"></div>
+                  <span class="envelope-seal" id="story-envelope-seal">01 WORKER</span>
+                </div>
+              </div>
+
+              <!-- BEAT 2: NOW TWENTY -->
+              <article id="chapter-2" class="story-beat story-beat--2 story-copy" aria-labelledby="ch2-heading">
+                <span class="mono-label eyebrow-on-coral">CH.02 — PARALLEL FAN-OUT</span>
+                <h2 id="ch2-heading" class="heading-chapter">Now twenty.</h2>
+                <div class="story-lines">
+                  <p class="body-copy story-line" data-reveal-line>
+                    The envelope flap lifts and 20 independent worker subprocesses break out across the cluster simultaneously.
+                  </p>
+                  <p class="body-copy story-line" data-reveal-line>
+                    Randomized batch sizes and jittered sleep intervals overlap into a sustained multi-socket write wave.
+                  </p>
+                </div>
+                <div class="hero-actions">
+                  <a class="btn btn-black" href="#chapter-6" data-btn-primary data-magnetic data-arrow-dir="right">
+                    <span>Scale 1–20 Workers</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+
+              <!-- TILTED CARDS ACTOR (Fly out of envelope in Beat 2 -> Morph into Spike Chart in Beat 3) -->
+              <div class="theater-cards-actor" id="theater-cards-actor">
+                <div class="envelope-cards-stack">
+                  <article class="fly-card" data-fx-card data-tilt="-2.5">
+                    <div class="fly-card-head">
+                      <span class="mono-label eyebrow-accent">DOC // SAMPLE A</span>
+                      <span class="tag-illustrative">Illustrative</span>
+                    </div>
+                    <div class="fly-card-kv mono-num">
+                      <div><span class="mono-label copy-muted">TEMP</span><span>31.4°C</span></div>
+                      <div><span class="mono-label copy-muted">HUM</span><span>62.1%</span></div>
+                      <div><span class="mono-label copy-muted">PRES</span><span>1008 hPa</span></div>
+                    </div>
+                  </article>
+
+                  <article class="fly-card" data-fx-card data-tilt="1.8" data-lift-y="-8">
+                    <div class="fly-card-head">
+                      <span class="mono-label eyebrow-accent">DOC // SAMPLE B</span>
+                      <span class="tag-illustrative">Illustrative</span>
+                    </div>
+                    <div class="fly-card-kv mono-num">
+                      <div><span class="mono-label copy-muted">TEMP</span><span>27.8°C</span></div>
+                      <div><span class="mono-label copy-muted">HUM</span><span>48.5%</span></div>
+                      <div><span class="mono-label copy-muted">PRES</span><span>1014 hPa</span></div>
+                    </div>
+                  </article>
+
+                  <article class="fly-card" data-fx-card data-tilt="-1.4">
+                    <div class="fly-card-head">
+                      <span class="mono-label eyebrow-accent">DOC // SAMPLE C</span>
+                      <span class="tag-illustrative">Illustrative</span>
+                    </div>
+                    <div class="fly-card-kv mono-num">
+                      <div><span class="mono-label copy-muted">TEMP</span><span>39.2°C</span></div>
+                      <div><span class="mono-label copy-muted">HUM</span><span>74.0%</span></div>
+                      <div><span class="mono-label copy-muted">PRES</span><span>996 hPa</span></div>
+                    </div>
+                  </article>
+
+                  <article class="fly-card" data-fx-card data-tilt="2.6" data-lift-y="-4">
+                    <div class="fly-card-head">
+                      <span class="mono-label eyebrow-accent">DOC // SAMPLE D</span>
+                      <span class="tag-illustrative">Illustrative</span>
+                    </div>
+                    <div class="fly-card-kv mono-num">
+                      <div><span class="mono-label copy-muted">TEMP</span><span>24.6°C</span></div>
+                      <div><span class="mono-label copy-muted">HUM</span><span>55.3%</span></div>
+                      <div><span class="mono-label copy-muted">PRES</span><span>1021 hPa</span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <!-- BEAT 3: FEEL THE SPIKE -->
+              <article id="chapter-3" class="story-beat story-beat--3 story-copy" aria-labelledby="ch3-heading">
+                <span class="mono-label eyebrow-on-coral">CH.03 — THROUGHPUT WAVE</span>
+                <h2 id="ch3-heading" class="heading-chapter">Feel the spike.</h2>
+                <div class="story-lines">
+                  <p class="body-copy story-line" data-reveal-line>
+                    Every 2 seconds, the collector reads <code>estimated_document_count()</code> and BSON document size across active workers.
+                  </p>
+                  <p class="body-copy story-line" data-reveal-line>
+                    Individual document cards converge into a single 60-sample rolling curve showing live inserts per second.
+                  </p>
+                </div>
+                <div class="hero-actions">
+                  <a class="btn btn-black" href="#chapter-4" data-btn-primary data-arrow-dir="down">
+                    <span>Inspect Storage</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M12 5v14M6 13l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+
+              <!-- SPIKE CHART ACTOR (Morphed from cards in Beat 3) -->
+              <div class="theater-spike-actor" id="theater-spike-actor">
+                <div class="chart-stage-card">
+                  <div class="chart-header">
+                    <div>
+                      <span class="mono-label copy-muted">INSERTS PER SECOND (60-SAMPLE DEQUE)</span>
+                      <div id="spike-readout" class="metric-value">— docs/s</div>
+                    </div>
+                    <div class="fly-card-head">
+                      <span id="inserts-illustrative-badge" class="tag-illustrative eyebrow-accent">Illustrative</span>
+                      <span class="mono-label eyebrow-accent">TOTAL DOCS: <span id="spike-total-docs" class="mono-num">—</span></span>
+                    </div>
+                  </div>
+
+                  <div class="chart-canvas-box">
+                    <canvas id="chart-inserts" aria-label="Inserts per second line chart"></canvas>
+                  </div>
+
+                  <div id="inserts-empty-state" class="chart-illustrative-bar">
+                    <span class="mono-label eyebrow-accent">ILLUSTRATIVE SAMPLE CURVE</span>
+                    <span class="mono-label copy-muted">Awaiting live stream or Demo Mode</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: EVERY MB COUNTS (CORAL BACKGROUND WITH DARK CARDS) -->
+    <section id="chapter-4" class="chapter theme-coral arch-grid" aria-labelledby="ch4-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label eyebrow-on-coral">CH.04 — RESOURCE BUDGET</span>
+          <h2 id="ch4-heading" class="heading-chapter">Every MB counts.</h2>
+          <p class="body-copy copy-on-coral">
+            Host RSS memory, network ingress/egress, and cluster storage summed from non-system databases against the 512 MB Atlas free tier.
+          </p>
+        </div>
+
+        <div class="metrics-bento">
+          <article class="dark-metric-card" data-fx-card>
+            <div class="metric-head">
+              <div>
+                <span class="mono-label copy-muted">Script Memory</span>
+                <div id="metric-memory" class="metric-value">— MB</div>
+              </div>
+              <span class="mono-label eyebrow-accent">PSUTIL RSS</span>
+            </div>
+            <div class="mini-chart-box">
+              <canvas id="chart-memory" aria-label="Script memory in MB"></canvas>
+            </div>
+          </article>
+
+          <article class="dark-metric-card" data-fx-card>
+            <div class="metric-head">
+              <div>
+                <span class="mono-label copy-muted">PC Upload</span>
+                <div id="metric-upload" class="metric-value">— KB/s</div>
+              </div>
+              <span class="mono-label eyebrow-accent">NET TX</span>
+            </div>
+            <div class="mini-chart-box">
+              <canvas id="chart-upload" aria-label="PC upload in KB per second"></canvas>
+            </div>
+          </article>
+
+          <article class="dark-metric-card" data-fx-card>
+            <div class="metric-head">
+              <div>
+                <span class="mono-label copy-muted">PC Download</span>
+                <div id="metric-download" class="metric-value">— KB/s</div>
+              </div>
+              <span class="mono-label eyebrow-accent">NET RX</span>
+            </div>
+            <div class="mini-chart-box">
+              <canvas id="chart-download" aria-label="PC download in KB per second"></canvas>
+            </div>
+          </article>
+
+          <article class="dark-metric-card" data-fx-card>
+            <div class="metric-head">
+              <div>
+                <span class="mono-label copy-muted">Atlas Storage Gauge</span>
+                <div id="metric-storage" class="metric-value">— / 512 MB</div>
+              </div>
+              <span class="mono-label eyebrow-accent">AUTO-STOP AT 90%</span>
+            </div>
+
+            <div class="gauge-layout">
+              <div class="gauge-canvas-box">
+                <canvas id="chart-gauge" aria-label="Atlas storage gauge out of 512 MB"></canvas>
+                <div class="gauge-center-label">
+                  <span id="gauge-pct" class="mono-num gauge-pct">—%</span>
+                  <span class="mono-label copy-muted tiny-caption">USED</span>
+                </div>
+              </div>
+
+              <div class="cutoff-meter">
+                <div class="cutoff-track" role="img" aria-label="Storage progress bar with 90 percent cutoff line">
+                  <div id="storage-bar-fill" class="cutoff-fill"></div>
+                  <div class="cutoff-marker" title="90% auto-stop threshold (460.8 MB)"></div>
+                </div>
+                <span class="mono-label copy-soft">
+                  Left: <span id="metric-storage-left" class="mono-num">— MB</span> · Cutoff: <span class="mono-num">460.8 MB (90%)</span>
+                </span>
+                <span class="mono-label copy-muted micro-caption">
+                  dataSize + indexSize (skips admin, local, config)
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: PULL IT BACK (STREAM CARDS WITH MOUSE REVEAL + LIVE FEED) -->
+    <section id="chapter-5" class="chapter theme-dark arch-grid" aria-labelledby="ch5-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label eyebrow-accent">CH.05 — LIVE STREAM &amp; INSTANCE INSPECTOR</span>
+          <h2 id="ch5-heading" class="heading-chapter">Pull it back.</h2>
+          <p class="body-copy copy-soft">
+            Hover any stream card to peel back the telemetry shell and reveal its underlying coral sparkline chart. Below, filter incoming documents from <code>udb_assignment.readings</code> by instance PID.
+          </p>
+        </div>
+
+        <div class="stream-cards-grid" id="stream-cards-grid">
+          <article class="stream-card" data-reveal-stage="card" data-fx-card>
+            <div class="stream-card-under">
+              <div class="fly-card-head">
+                <span class="mono-label">TEMP PROFILE (°C)</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+              <div class="stream-card-chart-wrap">
+                <canvas id="stream-chart-0" aria-label="Temperature stream sparkline"></canvas>
+              </div>
+            </div>
+            <div class="stream-card-top" data-reveal-top>
+              <div class="fly-card-head fly-card-head--inset-btn">
+                <span class="mono-label eyebrow-accent">STREAM // 01</span>
+              </div>
+              <div>
+                <div id="stream-val-0" class="metric-value">20–45°C</div>
+                <p id="stream-desc-0" class="body-copy stream-card-desc">
+                  Temperature generator band. Reveal card for chart.
+                </p>
+              </div>
+              <div class="fly-card-head">
+                <span class="mono-label stream-field-label">FIELD: temp</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+            </div>
+            <button type="button" class="stream-card-inspect" aria-pressed="false">Chart</button>
+          </article>
+
+          <article class="stream-card" data-reveal-stage="card" data-fx-card>
+            <div class="stream-card-under">
+              <div class="fly-card-head">
+                <span class="mono-label">HUMIDITY PROFILE (%)</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+              <div class="stream-card-chart-wrap">
+                <canvas id="stream-chart-1" aria-label="Humidity stream sparkline"></canvas>
+              </div>
+            </div>
+            <div class="stream-card-top" data-reveal-top>
+              <div class="fly-card-head fly-card-head--inset-btn">
+                <span class="mono-label eyebrow-accent">STREAM // 02</span>
+              </div>
+              <div>
+                <div id="stream-val-1" class="metric-value">30–90%</div>
+                <p id="stream-desc-1" class="body-copy stream-card-desc">
+                  Humidity generator band. Reveal card for chart.
+                </p>
+              </div>
+              <div class="fly-card-head">
+                <span class="mono-label stream-field-label">FIELD: humidity</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+            </div>
+            <button type="button" class="stream-card-inspect" aria-pressed="false">Chart</button>
+          </article>
+
+          <article class="stream-card" data-reveal-stage="card" data-fx-card>
+            <div class="stream-card-under">
+              <div class="fly-card-head">
+                <span class="mono-label">PRESSURE PROFILE (hPa)</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+              <div class="stream-card-chart-wrap">
+                <canvas id="stream-chart-2" aria-label="Pressure stream sparkline"></canvas>
+              </div>
+            </div>
+            <div class="stream-card-top" data-reveal-top>
+              <div class="fly-card-head fly-card-head--inset-btn">
+                <span class="mono-label eyebrow-accent">STREAM // 03</span>
+              </div>
+              <div>
+                <div id="stream-val-2" class="metric-value">980–1030</div>
+                <p id="stream-desc-2" class="body-copy stream-card-desc">
+                  Barometric pressure band (hPa). Reveal card for chart.
+                </p>
+              </div>
+              <div class="fly-card-head">
+                <span class="mono-label stream-field-label">FIELD: pressure</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+            </div>
+            <button type="button" class="stream-card-inspect" aria-pressed="false">Chart</button>
+          </article>
+
+          <article class="stream-card" data-reveal-stage="card" data-fx-card>
+            <div class="stream-card-under">
+              <div class="fly-card-head">
+                <span class="mono-label">INSERT VELOCITY (/s)</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+              <div class="stream-card-chart-wrap">
+                <canvas id="stream-chart-3" aria-label="Insert velocity sparkline"></canvas>
+              </div>
+            </div>
+            <div class="stream-card-top" data-reveal-top>
+              <div class="fly-card-head fly-card-head--inset-btn">
+                <span class="mono-label eyebrow-accent">STREAM // 04</span>
+              </div>
+              <div>
+                <div id="stream-val-3" class="metric-value">0.25–1.5s</div>
+                <p id="stream-desc-3" class="body-copy stream-card-desc">
+                  Per-worker batch delay profile. Reveal card for chart.
+                </p>
+              </div>
+              <div class="fly-card-head">
+                <span class="mono-label stream-field-label">FIELD: time (UTC)</span>
+                <span class="tag-illustrative" data-stream-illustrative>Illustrative</span>
+              </div>
+            </div>
+            <button type="button" class="stream-card-inspect" aria-pressed="false">Chart</button>
+          </article>
+        </div>
+
+        <div class="feed-panel" data-fx-card>
+          <div class="feed-toolbar">
+            <div>
+              <h3 class="heading-sub">Live Record Feed</h3>
+              <span class="mono-label copy-muted">Projection: payload omitted</span>
+            </div>
+            <div class="feed-controls-row">
+              <div id="feed-filter-chips" class="chip-group" data-pill-group="chips" role="group" aria-label="Metric quick filters">
+                <button type="button" class="filter-chip is-active" aria-pressed="true" data-filter="all">All</button>
+                <button type="button" class="filter-chip" aria-pressed="false" data-filter="hot">Temp ≥ 35°C</button>
+                <button type="button" class="filter-chip" aria-pressed="false" data-filter="humid">Hum ≥ 70%</button>
+                <button type="button" class="filter-chip" aria-pressed="false" data-filter="high-p">Pres ≥ 1015</button>
+              </div>
+              <div class="pid-filter-row">
+                <label for="instance-filter" class="mono-label">Filter PID</label>
+                <select id="instance-filter" class="select-control" name="instanceFilter">
+                  <option value="all">All instances</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Instance PID</th>
+                  <th>Temperature</th>
+                  <th>Humidity</th>
+                  <th>Pressure</th>
+                  <th>Timestamp (UTC)</th>
+                </tr>
+              </thead>
+              <tbody id="feed-tbody">
+                <tr>
+                  <td colspan="5" class="empty-row-box">
+                    Waiting for live connection — documents from <code>udb_assignment.readings</code> stream here automatically.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: CONTROL ROOM -->
+    <section id="chapter-6" class="chapter theme-dark arch-grid" aria-labelledby="ch6-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-label eyebrow-accent">CH.06 — COMMAND DECK</span>
+          <h2 id="ch6-heading" class="heading-chapter">Control room.</h2>
+          <p class="body-copy copy-soft">
+            Manage 1 to 20 <code>generator.py</code> workers, watch estimated upload bandwidth per process, and safely reset only <code>udb_assignment.readings</code>.
+          </p>
+        </div>
+
+        <div class="control-grid">
+          <div class="control-panel">
+            <div id="demo-mode-banner" class="alert-banner" data-tone="demo" role="status" aria-live="polite" hidden>
+              <span class="mono-label">DEMO DATA - SIMULATED</span>
+              <p class="body-copy stream-card-desc">
+                Client-side simulation modelled on Atlas ranges. Start and Stop control simulated workers only; real Reset is unavailable without a local backend.
+              </p>
+            </div>
+
+            <div id="external-procs-banner" class="alert-banner" data-tone="warning" role="status" aria-live="polite" hidden>
+              <span class="mono-label">External generator.py detected</span>
+              <p class="body-copy stream-card-desc" id="external-procs-text"></p>
+            </div>
+
+            <div id="cutoff-banner" class="alert-banner" role="status" aria-live="polite" hidden>
+              <span class="mono-label">90% Storage Safety Stop</span>
+              <p class="body-copy stream-card-desc" id="cutoff-reason-text"></p>
+            </div>
+
+            <div id="control-error-banner" class="alert-banner" role="alert" aria-live="polite" hidden>
+              <span class="mono-label">Action blocked</span>
+              <p class="body-copy stream-card-desc" id="control-error-text"></p>
+            </div>
+
+            <div class="instance-picker">
+              <div class="fly-card-head">
+                <label for="instances-slider" class="mono-label">Worker Instances (1–20)</label>
+                <output id="instances-output" class="mono-num" for="instances-slider">20</output>
+              </div>
+              <div class="instance-picker-row">
+                <button id="btn-dec" class="btn btn-outline-dark" type="button" aria-label="Decrease instances" disabled>-</button>
+                <input
+                  id="instances-slider"
+                  class="instance-slider"
+                  type="range"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="20"
+                  disabled
+                />
+                <button id="btn-inc" class="btn btn-outline-dark" type="button" aria-label="Increase instances" disabled>+</button>
+              </div>
+            </div>
+
+            <div id="control-btn-group" class="btn-group" data-pill-group="controls">
+              <button id="btn-start" class="btn btn-coral" type="button" data-btn-primary data-magnetic data-arrow-dir="right" disabled>
+                <span>Start Load</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button id="btn-stop" class="btn btn-outline-dark" type="button" disabled>
+                <span>Stop All</span>
+              </button>
+              <button id="btn-reset-open" class="btn btn-danger" type="button" disabled>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Reset Readings…</span>
+              </button>
+            </div>
+
+            <p id="controls-mode-note" class="mono-label copy-muted">
+              Connecting to local backend controls on 127.0.0.1…
+            </p>
+          </div>
+
+          <div class="control-panel">
+            <div class="fly-card-head fly-card-head--wrap">
+              <div>
+                <h3 class="heading-sub">Process Monitor</h3>
+                <span class="mono-label copy-muted">Per-process upload is estimated</span>
+              </div>
+              <div id="monitor-tabs" class="tab-group" data-pill-group="tabs" role="tablist" aria-label="Process origin tabs">
+                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="all">All</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="managed">Managed</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="external">External</button>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>PID</th>
+                    <th>Script</th>
+                    <th>Memory (MB)</th>
+                    <th>Est. Upload (estimated)</th>
+                    <th>Origin</th>
+                  </tr>
+                </thead>
+                <tbody id="process-tbody">
+                  <tr>
+                    <td colspan="5" class="empty-row-box">
+                      Waiting for local process monitor…
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="mono-label">ATLAS PULSE // UDB_ASSIGNMENT TELEMETRY</span>
+      <span class="mono-label">MONGO_URI PROTECTED ON SERVER · BMS UNTOUCHED</span>
+    </div>
+  </footer>
+
+  <!-- Typed DELETE Confirmation Modal -->
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title" hidden>
+    <div class="modal-card">
+      <div class="fly-card-head">
+        <span class="mono-label eyebrow-accent">DESTRUCTIVE ACTION</span>
+        <button id="btn-reset-close" class="btn btn-outline-dark" type="button">Cancel</button>
+      </div>
+      <h3 id="reset-modal-title" class="heading-sub">Drop udb_assignment.readings?</h3>
+      <p class="body-copy copy-soft">
+        This stops managed generators and drops <strong>only</strong> <code>udb_assignment.readings</code>. Other databases such as <code>bms</code> are never touched.
+      </p>
+      <div class="modal-field-group">
+        <label for="reset-confirm-input" class="mono-label">Type DELETE to confirm</label>
+        <input
+          id="reset-confirm-input"
+          class="text-input"
+          type="text"
+          name="confirmReset"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="DELETE…"
+        />
+      </div>
+      <div id="reset-modal-error" class="mono-label eyebrow-accent" role="alert" hidden></div>
+      <div class="btn-group">
+        <button id="btn-reset-confirm" class="btn btn-danger" type="button" data-btn-primary data-arrow-dir="right" disabled>
+          <span>Confirm Reset</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
